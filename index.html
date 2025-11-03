@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图片字幕生成器</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- 手写风格字体（与图片风格相近）：Zhi Mang Xing -->
+    <link href="https://fonts.googleapis.com/css2?family=Zhi+Mang+Xing&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="controls">
+            <h1>图片字幕生成器</h1>
+            
+            <div class="control-group">
+                <label for="image-upload">1. 上传图片</label>
+                <input type="file" id="image-upload" accept="image/*">
+            </div>
+
+            <div class="control-group">
+                <label for="subtitle-input">2. 输入字幕 (每行一条)</label>
+                <textarea id="subtitle-input" rows="5" placeholder="许个愿
+我想要个生成字幕图片的工具
+文字由我随口编
+字幕的颜色大小随意调
+右上角还要有水印"></textarea>
+            </div>
+
+            <div class="control-group">
+                <label for="font-color">3. 字体颜色</label>
+                <input type="color" id="font-color" value="#FFFFFF">
+                <div class="sub-controls">
+                    <label><input type="checkbox" id="gradient-enable"> 启用渐变</label>
+                    <input type="color" id="gradient-color2" value="#FFD1E3" title="渐变到此颜色">
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label for="font-size">4. 字体大小</label>
+                <input type="range" id="font-size" min="10" max="100" value="40">
+                <span id="font-size-value">40px</span>
+            </div>
+
+            <div class="control-group">
+                <label for="line-height">5. 行高</label>
+                <input type="range" id="line-height" min="1" max="3" value="1.5" step="0.1">
+                <span id="line-height-value">1.5</span>
+            </div>
+
+            <div class="control-group">
+                <label for="column-width-factor">6. 字幕列宽</label>
+                <input type="range" id="column-width-factor" min="1.0" max="2.0" step="0.05" value="1.5">
+                <span id="column-width-value">1.5x</span>
+            </div>
+
+            <div class="control-group">
+                <label for="bg-opacity">7. 背景透明度</label>
+                <input type="range" id="bg-opacity" min="0" max="1" value="0.5" step="0.05">
+                <span id="bg-opacity-value">0.5</span>
+            </div>
+
+            <div class="control-group">
+                <label for="font-style">8. 字体样式</label>
+                <select id="font-style">
+                    <option value="SimSun, Songti SC, NSimSun, FangSong, STSong, serif">宋体 (SimSun)</option>
+                    <option value="SimHei, Heiti SC, STHeiti, sans-serif">黑体 (SimHei)</option>
+                    <option value="KaiTi, Kaiti SC, STKaiti, serif">楷体 (KaiTi)</option>
+                    <option value="FangSong, FangSong_GB2312, STFangsong, serif">仿宋 (FangSong)</option>
+                    <option value="YouYuan, Microsoft YaHei, sans-serif">幼圆 (YouYuan)</option>
+                    <option value="LiSu, SimSun, serif">隶书 (LiSu)</option>
+                    <option value="STXingkai, KaiTi, Kaiti SC, serif">华文行楷 (Xingkai)</option>
+                    <option value="STXinwei, KaiTi, serif">华文新魏 (Xinwei)</option>
+                    <option value="STCaiyun, cursive">华文彩云 (Caiyun)</option>
+                    <option value="STHupo, serif">华文琥珀 (Hupo)</option>
+                    <option value="ZCOOL KuHei, SimHei, sans-serif">站酷酷黑 (ZCOOL KuHei)</option>
+                    <option value="ZCOOL QingKe HuangYou, cursive">站酷庆科黄油 (ZCOOL QingKe HuangYou)</option>
+                    <option value="Alibaba PuHuiTi, Microsoft YaHei, sans-serif">阿里巴巴普惠体 (PuHuiTi)</option>
+                    <option value="LXGW WenKai, KaiTi, serif">霞鹜文楷 (WenKai)</option>
+                    <option value="Ma Shan Zheng, cursive">马善政 (Ma Shan Zheng)</option>
+                    <option value="Long Cang, cursive">龙藏 (Long Cang)</option>
+                    <option value="Microsoft YaHei, YaHei Consolas Hybrid, sans-serif">微软雅黑 (YaHei)</option>
+                    <option value="'Zhi Mang Xing', cursive">Zhi Mang Xing (手写)</option>
+                    <option value="sans-serif">无衬线 (默认)</option>
+                    <option value="serif">衬线体</option>
+                    <option value="monospace">等宽字体</option>
+                    <option value="cursive">手写体</option>
+                </select>
+            </div>
+            
+            <div class="control-group">
+                <label for="font-bold">9. 粗体</label>
+                <input type="checkbox" id="font-bold">
+            </div>
+
+            <div class="control-group">
+                <label for="watermark-input">10. 输入水印 (可选)</label>
+                <input type="text" id="watermark-input" placeholder="南瓜博士">
+            </div>
+
+            <div class="control-group">
+                <label for="text-orientation">11. 字幕格式</label>
+                <select id="text-orientation">
+                    <option value="vertical">竖向</option>
+                    <option value="horizontal">水平</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="image-zoom">12. 图片缩放</label>
+                <input type="range" id="image-zoom" min="0.5" max="2.0" step="0.05" value="1.0">
+                <span id="image-zoom-value">1.0x</span>
+            </div>
+
+            <div class="control-group">
+                <label>13. 背景虚化</label>
+                <div class="sub-controls">
+                    <label><input type="checkbox" id="blur-enable"> 启用虚化</label>
+                    <input type="range" id="blur-amount" min="0" max="10" step="0.5" value="3">
+                </div>
+                <span id="blur-amount-value">3px</span>
+            </div>
+
+            <div class="control-group">
+                <label>14. 画中画</label>
+                <div class="sub-controls">
+                    <label><input type="checkbox" id="pip-enable"> 启用</label>
+                    <label for="pip-position">位置</label>
+                    <select id="pip-position">
+                        <option value="br">右下</option>
+                        <option value="tr">右上</option>
+                        <option value="bl">左下</option>
+                        <option value="tl">左上</option>
+                        <option value="center">居中</option>
+                    </select>
+                </div>
+                <!-- 新增：单独上传画中画图片 -->
+                <input type="file" id="pip-image-upload" accept="image/*">
+                <!-- 修改：将画中画大小范围调整为 0~1 -->
+                <input type="range" id="pip-size" min="0" max="1" step="0.01" value="0.3">
+                <span id="pip-size-value">0.3x</span>
+                <!-- 新增：羽化强度控制 -->
+                <label for="pip-feather">羽化强度</label>
+                <input type="range" id="pip-feather" min="0" max="40" step="1" value="12">
+                <span id="pip-feather-value">12px</span>
+            </div>
+
+            <div class="control-group">
+                <label for="canvas-aspect">15. 画布比例</label>
+                <select id="canvas-aspect">
+                    <option value="9:16">9:16（竖屏）</option>
+                    <option value="16:9">16:9（横屏）</option>
+                </select>
+            </div>
+
+            <button id="generate-btn">生成图片</button>
+            <a id="download-link" style="display:none;">下载图片</a>
+
+        </div>
+        <div class="preview">
+            <canvas id="canvas"></canvas>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
